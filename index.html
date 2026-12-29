@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUMANISH — Prove you’re not a robot</title>
+  <meta name="description" content="HUMANISH is a fake CAPTCHA for the bit: one innocent checkbox, three ridiculous challenges, and one certificate of questionable value.">
+  <meta name="theme-color" content="#f3eee2">
+  <link rel="canonical" href="https://nielsdjonker.github.io/not-a-robot/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HUMANISH — Prove you’re not a robot">
+  <meta property="og:description" content="A fake CAPTCHA for the bit. One checkbox, three ridiculous challenges, one certificate of questionable value.">
+  <meta property="og:url" content="https://nielsdjonker.github.io/not-a-robot/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#robot-checkbox">Skip to the verification</a>
+
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Humanish — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M16 3.5c1.4 7.4 5.6 11.6 13 13-7.4 1.4-11.6 5.6-13 13-1.4-7.4-5.6-11.6-13-13 7.4-1.4 11.6-5.6 13-13Z" fill="#FF5A2A" stroke="#FFFDF7" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">HUMANISH<sup>™</sup></span>
+        <span class="brand-sub">Proof of human</span>
+      </a>
+      <div class="header-right">
+        <a class="header-link" href="#fine-print">The fine print</a>
+        <span class="fake-pill"><span class="fake-dot" aria-hidden="true"></span>100% fake · 0% robot</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Department of Obviously Human</p>
+          <h1 id="hero-title">Prove you’re <br><em>not a robot.</em></h1>
+          <p class="lede">One innocent little checkbox. Three deeply unnecessary challenges. Infinite respect for your humanity.</p>
+
+          <ol class="expectations" aria-label="What the verification involves">
+            <li>
+              <span class="exp-num" aria-hidden="true">01</span>
+              <span><strong>Click the box.</strong> It’s the easy part.</span>
+            </li>
+            <li>
+              <span class="exp-num" aria-hidden="true">02</span>
+              <span><strong>Survive three challenges.</strong> They’re ridiculous. You’ll be fine.</span>
+            </li>
+            <li>
+              <span class="exp-num" aria-hidden="true">03</span>
+              <span><strong>Collect your certificate.</strong> Legally meaningless. Emotionally priceless.</span>
+            </li>
+          </ol>
+
+          <p class="hero-aside"><span class="aside-mark" aria-hidden="true">✦</span><span>Takes about 30 seconds. Yields one (1) certificate. Please don’t use it to secure anything.</span></p>
+        </div>
+
+        <div class="hero-card">
+          <div class="card-sticker" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <defs>
+                <path id="sticker-arc" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
+              </defs>
+              <circle cx="60" cy="60" r="57" fill="#DDF24B" stroke="#171712" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="31" fill="none" stroke="#171712" stroke-width="1.2" stroke-dasharray="2 4"/>
+              <text font-family="'DM Mono', monospace" font-size="9.1" font-weight="500" letter-spacing=".72" fill="#171712">
+                <textPath href="#sticker-arc" startOffset="0">CERTIFIED HUMAN • PROBABLY • TRUST ME • </textPath>
+              </text>
+              <path d="M60 43c1.5 7.7 5.8 12 13.5 13.5C65.8 58 61.5 62.3 60 70c-1.5-7.7-5.8-12-13.5-13.5C54.2 55 58.5 50.7 60 43Z" fill="#FF5A2A" stroke="#171712" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <aside class="verify-card" id="verify" data-step="idle" aria-label="Human verification">
+            <div class="card-top">
+              <div class="card-brand">
+                <span class="card-logo" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" focusable="false">
+                    <path d="M16 4c1.3 7 5.2 10.9 12 12-6.8 1.3-10.7 5.2-12 12-1.3-6.8-5.2-10.7-12-12 6.8-1.1 10.7-5 12-12Z" fill="#FF5A2A"/>
+                  </svg>
+                </span>
+                <span class="card-brand-name">Human check</span>
+                <span class="card-form">Form H-01</span>
+              </div>
+              <div class="card-top-right">
+                <span class="status-chip">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="card-status" aria-live="polite">Awaiting human</span>
+                </span>
+                <button class="icon-btn" id="reset-top" type="button" aria-label="Start over" title="Start over" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.5 15a7.5 7.5 0 1 0 1.8-7.8L4 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- 01 · Idle -->
+              <section class="panel panel-idle" data-panel="idle" aria-labelledby="idle-title">
+                <div class="idle-head">
+                  <span class="mini-label">Quick question</span>
+                  <h2 class="idle-title" id="idle-title">Are you a robot?</h2>
+                  <p class="panel-sub">Be honest. We have a sixth sense about these things.</p>
+                </div>
+
+                <label class="robot-check" for="robot-checkbox">
+                  <input class="check-input" type="checkbox" id="robot-checkbox">
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+                    </svg>
+                  </span>
+                  <span class="check-copy">
+                    <strong>I’m not a robot</strong>
+                    <small>Probably. Mostly. On weekdays.</small>
+                  </span>
+                  <span class="check-brand" aria-hidden="true">
+                    <svg class="check-brand-mark" viewBox="0 0 32 32" focusable="false">
+                      <rect x="2" y="2" width="28" height="28" rx="8" fill="#171712"/>
+                      <path d="M16 7.5c1 5.5 4.2 8.6 9.5 9.5-5.3 1-8.5 4.1-9.5 9.5-1-5.4-4.2-8.5-9.5-9.5 5.3-.9 8.5-4 9.5-9.5Z" fill="#FF5A2A"/>
+                    </svg>
+                    <span><strong>HUMANISH</strong><small>proof of human</small></span>
+                  </span>
+                </label>
+
+                <p class="idle-finish"><span aria-hidden="true">↳</span> One click. What could possibly go wrong?</p>
+              </section>
+
+              <!-- 02 · Checking -->
+              <section class="panel panel-checking" data-panel="checking" aria-labelledby="checking-title" hidden>
+                <div class="scan-orb" aria-hidden="true">
+                  <svg class="scan-bot" viewBox="0 0 80 80" focusable="false">
+                    <path d="M40 22V12" fill="none" stroke="#171712" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="9" r="5" fill="#FF5A2A" stroke="#171712" stroke-width="3"/>
+                    <rect x="16" y="22" width="48" height="42" rx="13" fill="#FFFDF7" stroke="#171712" stroke-width="3.5"/>
+                    <circle cx="30" cy="40" r="4.5" fill="#171712"/>
+                    <circle cx="50" cy="40" r="4.5" fill="#171712"/>
+                    <rect x="29" y="51" width="22" height="5" rx="2.5" fill="#171712"/>
+                  </svg>
+                  <span class="scan-beam"></span>
+                </div>
+                <span class="mini-label">Humanity scan in progress</span>
+                <h2 class="panel-title checking-title" id="checking-title" tabindex="-1">Checking your humanity…</h2>
+                <div class="scan-progress" id="scan-progress" role="progressbar" aria-labelledby="checking-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span class="scan-bar" id="scan-bar"></span>
+                </div>
+                <ul class="scan-log" id="scan-log" aria-live="polite"></ul>
+                <p class="scan-note">This usually takes less time than it takes to say “definitely human.”</p>
+              </section>
+
+              <!-- 03 · Pick the robots -->
+              <section class="panel panel-pick" data-panel="pick" aria-labelledby="pick-title" hidden>
+                <div class="step-row">
+                  <span class="mini-label">Challenge 01 / 03</span>
+                  <span class="step-name">Robot spotting</span>
+                </div>
+                <h2 class="panel-title" id="pick-title" tabindex="-1">Select all the robots.</h2>
+                <p class="panel-sub">Take your time. They’re not going anywhere. Probably.</p>
+
+                <div class="tile-grid" id="tile-grid" role="group" aria-label="Select every tile that shows a robot">
+                  <button class="tile" type="button" data-robot="true" aria-pressed="false" aria-label="Boxy robot with an antenna" style="--tile-bg:#ddf24b">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <path d="M80 48V33" fill="none" stroke="#171712" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="80" cy="24" r="8" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <rect x="22" y="68" width="16" height="34" rx="8" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <rect x="122" y="68" width="16" height="34" rx="8" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <rect x="34" y="46" width="92" height="80" rx="20" fill="#FFFDF7" stroke="#171712" stroke-width="4"/>
+                      <circle cx="60" cy="79" r="9" fill="#171712"/>
+                      <circle cx="100" cy="79" r="9" fill="#171712"/>
+                      <circle cx="63" cy="76" r="2.6" fill="#FFFDF7"/>
+                      <circle cx="103" cy="76" r="2.6" fill="#FFFDF7"/>
+                      <circle cx="45" cy="98" r="4.5" fill="#FF5A2A"/>
+                      <circle cx="115" cy="98" r="4.5" fill="#FF5A2A"/>
+                      <rect x="62" y="97" width="36" height="10" rx="5" fill="#171712"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+
+                  <button class="tile" type="button" data-robot="true" aria-pressed="false" aria-label="Round robot with a visor" style="--tile-bg:#8cc8ff">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <circle cx="31" cy="90" r="11" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <circle cx="129" cy="90" r="11" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <path d="M80 42V31" fill="none" stroke="#171712" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="80" cy="24" r="7.5" fill="#DDF24B" stroke="#171712" stroke-width="4"/>
+                      <circle cx="80" cy="86" r="46" fill="#FFFDF7" stroke="#171712" stroke-width="4"/>
+                      <rect x="46" y="62" width="68" height="31" rx="15.5" fill="#171712"/>
+                      <circle cx="64" cy="77.5" r="6" fill="#DDF24B"/>
+                      <circle cx="96" cy="77.5" r="6" fill="#DDF24B"/>
+                      <path d="M68 103Q80 113 92 103" fill="none" stroke="#171712" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+
+                  <button class="tile" type="button" data-robot="true" aria-pressed="false" aria-label="Robot arm with a claw" style="--tile-bg:#ffb7c5">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <rect x="58" y="108" width="44" height="16" rx="6" fill="#FFFDF7" stroke="#171712" stroke-width="4"/>
+                      <rect x="42" y="122" width="76" height="16" rx="8" fill="#171712"/>
+                      <circle cx="64" cy="130" r="3" fill="#FFFDF7"/>
+                      <circle cx="96" cy="130" r="3" fill="#FFFDF7"/>
+                      <path d="M80 110L54 66" fill="none" stroke="#171712" stroke-width="22" stroke-linecap="round"/>
+                      <path d="M80 110L54 66" fill="none" stroke="#FFFDF7" stroke-width="12" stroke-linecap="round"/>
+                      <path d="M54 66L104 48" fill="none" stroke="#171712" stroke-width="22" stroke-linecap="round"/>
+                      <path d="M54 66L104 48" fill="none" stroke="#FFFDF7" stroke-width="12" stroke-linecap="round"/>
+                      <path d="M113 41C129 35 138 25 140 13" fill="none" stroke="#171712" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M113 41C129 35 138 25 140 13" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M115 54C131 60 140 70 142 83" fill="none" stroke="#171712" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M115 54C131 60 140 70 142 83" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="54" cy="66" r="14" fill="#FF5A2A" stroke="#171712" stroke-width="4"/>
+                      <circle cx="54" cy="66" r="4" fill="#171712"/>
+                      <circle cx="104" cy="48" r="12" fill="#8CC8FF" stroke="#171712" stroke-width="4"/>
+                      <circle cx="104" cy="48" r="3.5" fill="#171712"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+
+                  <button class="tile" type="button" data-robot="true" aria-pressed="false" aria-label="Round robot vacuum with wheels" style="--tile-bg:#ffd35c">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <ellipse cx="80" cy="128" rx="42" ry="8" fill="#171712" opacity=".16"/>
+                      <circle cx="50" cy="114" r="11" fill="#171712"/>
+                      <circle cx="110" cy="114" r="11" fill="#171712"/>
+                      <circle cx="50" cy="114" r="4" fill="#FFFDF7"/>
+                      <circle cx="110" cy="114" r="4" fill="#FFFDF7"/>
+                      <circle cx="80" cy="82" r="46" fill="#FFFDF7" stroke="#171712" stroke-width="4"/>
+                      <path d="M38 72A44 44 0 0 1 122 72" fill="none" stroke="#171712" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+                      <circle cx="80" cy="53" r="6" fill="#FF5A2A" stroke="#171712" stroke-width="3"/>
+                      <circle cx="64" cy="82" r="6" fill="#171712"/>
+                      <circle cx="96" cy="82" r="6" fill="#171712"/>
+                      <circle cx="66" cy="80" r="1.8" fill="#FFFDF7"/>
+                      <circle cx="98" cy="80" r="1.8" fill="#FFFDF7"/>
+                      <path d="M68 98Q80 108 92 98" fill="none" stroke="#171712" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M28 48l4 8 8 4-8 4-4 8-4-8-8-4 8-4 4-8Z" fill="#FF5A2A" stroke="#171712" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+
+                  <button class="tile" type="button" data-robot="false" aria-pressed="false" aria-label="Toaster" style="--tile-bg:#ff7a4d">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <rect x="48" y="36" width="30" height="36" rx="9" fill="#FFD35C" stroke="#171712" stroke-width="4"/>
+                      <rect x="82" y="36" width="30" height="36" rx="9" fill="#FFD35C" stroke="#171712" stroke-width="4"/>
+                      <rect x="48" y="122" width="18" height="9" rx="4" fill="#171712"/>
+                      <rect x="94" y="122" width="18" height="9" rx="4" fill="#171712"/>
+                      <rect x="30" y="58" width="100" height="66" rx="18" fill="#FFFDF7" stroke="#171712" stroke-width="4"/>
+                      <rect x="130" y="76" width="10" height="25" rx="5" fill="#171712"/>
+                      <circle cx="63" cy="86" r="5.5" fill="#171712"/>
+                      <circle cx="97" cy="86" r="5.5" fill="#171712"/>
+                      <path d="M70 99Q80 107 90 99" fill="none" stroke="#171712" stroke-width="4" stroke-linecap="round"/>
+                      <path d="M43 75H57" fill="none" stroke="#171712" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+
+                  <button class="tile" type="button" data-robot="false" aria-pressed="false" aria-label="Rubber duck" style="--tile-bg:#a9e2c4">
+                    <svg class="tile-art" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+                      <path d="M36 84L16 70Q38 74 50 84Z" fill="#FFD35C" stroke="#171712" stroke-width="4" stroke-linejoin="round"/>
+                      <ellipse cx="74" cy="98" rx="44" ry="30" fill="#FFD35C" stroke="#171712" stroke-width="4"/>
+                      <circle cx="102" cy="62" r="26" fill="#FFD35C" stroke="#171712" stroke-width="4"/>
+                      <path d="M124 58Q148 55 144 70Q133 79 120 71Z" fill="#FF7A4D" stroke="#171712" stroke-width="4" stroke-linejoin="round"/>
+                      <circle cx="110" cy="56" r="4.5" fill="#171712"/>
+                      <circle cx="111.5" cy="54.5" r="1.4" fill="#FFFDF7"/>
+                      <path d="M52 96Q76 80 98 98Q78 118 54 108Z" fill="#FFE38A" stroke="#171712" stroke-width="4" stroke-linejoin="round"/>
+                      <path d="M40 130Q58 136 74 132" fill="none" stroke="#171712" stroke-width="3" stroke-linecap="round" opacity=".22"/>
+                    </svg>
+                    <span class="tile-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                  </button>
+                </div>
+
+                <div class="feedback" id="pick-feedback" role="status" aria-live="polite"></div>
+
+                <div class="panel-actions">
+                  <button class="btn btn-ghost" id="pick-clear" type="button" disabled>Clear</button>
+                  <button class="btn btn-primary" id="pick-submit" type="button" disabled>
+                    <span id="pick-submit-text">Verify selections</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 04 · Slide -->
+              <section class="panel panel-slide" data-panel="slide" aria-labelledby="slide-title" hidden>
+                <div class="step-row">
+                  <span class="mini-label">Challenge 02 / 03</span>
+                  <span class="step-name">Hands check</span>
+                </div>
+                <h2 class="panel-title" id="slide-title" tabindex="-1">Slide to prove you have hands.</h2>
+                <p class="panel-sub">Drag the little guy all the way to the right. A robot could never.*</p>
+
+                <div class="slider-stage">
+                  <div class="slider-legend" aria-hidden="true"><span>Robot</span><span>Human (probably)</span></div>
+                  <div class="slider-shell" id="slider-shell">
+                    <div class="slider-track" aria-hidden="true">
+                      <span class="slider-fill"></span>
+                      <span class="slider-hint">drag me →</span>
+                    </div>
+                    <div class="slider-knob" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" focusable="false">
+                        <path d="M24 12V7" fill="none" stroke="#171712" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="24" cy="6" r="4" fill="#FFFDF7" stroke="#171712" stroke-width="2.5"/>
+                        <rect x="9" y="13" width="30" height="27" rx="9" fill="#FFFDF7" stroke="#171712" stroke-width="3"/>
+                        <circle cx="18.5" cy="25" r="3.2" fill="#171712"/>
+                        <circle cx="29.5" cy="25" r="3.2" fill="#171712"/>
+                        <path d="M19 32.5H29" fill="none" stroke="#171712" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <input class="slider-input" type="range" id="hand-slider" min="0" max="100" step="1" value="0" aria-label="Slide all the way to the right to prove you have hands" aria-describedby="slide-help">
+                  </div>
+                  <div class="slider-scale" aria-hidden="true"><span>0% human</span><span>100% human</span></div>
+                  <p class="sr-only" id="slide-help">Drag the slider to the far right, or press the End key or arrow keys while the slider is focused.</p>
+                </div>
+
+                <div class="feedback" id="slide-feedback" role="status" aria-live="polite"></div>
+
+                <div class="panel-actions">
+                  <span class="tiny-note">*Please don’t tell the robots.</span>
+                  <button class="btn btn-primary" id="slide-submit" type="button" disabled>
+                    <span>Continue</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 05 · Type -->
+              <section class="panel panel-type" data-panel="type" aria-labelledby="type-title" hidden>
+                <div class="step-row">
+                  <span class="mini-label">Challenge 03 / 03</span>
+                  <span class="step-name">Final vibes</span>
+                </div>
+                <h2 class="panel-title" id="type-title" tabindex="-1">Type what you see.</h2>
+                <p class="panel-sub">Don’t overthink it. It’s kind of the whole theme.</p>
+
+                <div class="captcha-box" role="img" aria-label="Distorted CAPTCHA text reading: I’m not a robot">
+                  <span class="captcha-tag" aria-hidden="true">CAPTCHA-ish</span>
+                  <div class="captcha-text" aria-hidden="true">
+                    <span style="--rot:-7deg;--dy:2px">I</span><span style="--rot:5deg;--dy:-3px">’</span><span style="--rot:-3deg;--dy:1px">M</span>
+                    <span class="captcha-space"></span>
+                    <span style="--rot:4deg;--dy:-2px">N</span><span style="--rot:-5deg;--dy:2px">O</span><span style="--rot:3deg;--dy:-1px">T</span>
+                    <span class="captcha-space"></span>
+                    <span style="--rot:-4deg;--dy:1px">A</span>
+                    <span class="captcha-space"></span>
+                    <span style="--rot:6deg;--dy:-2px">R</span><span style="--rot:-4deg;--dy:3px">O</span><span style="--rot:3deg;--dy:-3px">B</span><span style="--rot:-6deg;--dy:2px">O</span><span style="--rot:5deg;--dy:-1px">T</span>
+                  </div>
+                  <svg class="captcha-scribble" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path d="M14 70 C 80 46, 140 82, 200 60 S 310 48, 386 64"/>
+                    <path d="M48 28 C 112 46, 178 20, 252 36 S 330 48, 366 32"/>
+                  </svg>
+                </div>
+
+                <form class="type-form" id="type-form" novalidate>
+                  <label class="field-label" for="type-input">Your transcription</label>
+                  <input class="text-input" id="type-input" name="transcription" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type here…" aria-describedby="type-help">
+                  <p class="field-help" id="type-help">Spaces and punctuation don’t matter. Confidence does.</p>
+                </form>
+
+                <div class="feedback" id="type-feedback" role="status" aria-live="polite"></div>
+
+                <div class="panel-actions">
+                  <span class="tiny-note">No pressure.</span>
+                  <button class="btn btn-primary" id="type-submit" type="submit" form="type-form" disabled>
+                    <span id="type-submit-text">Submit for judgment</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- 06 · Success -->
+              <section class="panel panel-success" data-panel="success" aria-labelledby="success-title" hidden>
+                <div class="success-head">
+                  <span class="success-burst" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" focusable="false">
+                      <path d="M7 16.5l6 6L25.5 10" fill="none" stroke="#171712" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="mini-label">Verification complete</span>
+                    <h2 class="panel-title success-title" id="success-title" tabindex="-1">Certified human.<br><em>Probably.</em></h2>
+                  </div>
+                </div>
+                <p class="panel-sub success-sub">After extensive, highly unscientific testing, we can confirm: you are not a robot. You may now go about your day feeling seen.</p>
+
+                <div class="cert" aria-label="Certificate of Humanity">
+                  <div class="cert-top">
+                    <span>Certificate of humanity</span>
+                    <span>No. <span id="cert-id">HUM-000000</span></span>
+                  </div>
+                  <div class="cert-main">
+                    <div class="cert-copy">
+                      <span class="cert-kicker">This certifies that</span>
+                      <div class="cert-name">A Real Person <em>(probably)</em></div>
+                      <p>has passed a completely fake CAPTCHA and is hereby permitted to exist online, mostly.</p>
+                    </div>
+                    <div class="cert-seal" aria-hidden="true">
+                      <svg viewBox="0 0 120 120" focusable="false">
+                        <defs>
+                          <path id="cert-seal-arc" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/>
+                        </defs>
+                        <circle cx="60" cy="60" r="56" fill="#DDF24B" stroke="#171712" stroke-width="2.5"/>
+                        <circle cx="60" cy="60" r="30" fill="#FFFDF7" stroke="#171712" stroke-width="2"/>
+                        <text font-family="'DM Mono', monospace" font-size="9" font-weight="500" letter-spacing=".62" fill="#171712">
+                          <textPath href="#cert-seal-arc" startOffset="0">CERTIFIED HUMAN • NOT A ROBOT • HUMANISH • </textPath>
+                        </text>
+                        <path d="M46 61l9 9 19-20" fill="none" stroke="#171712" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <dl class="cert-stats">
+                    <div><dt>Human confidence</dt><dd>97.4%</dd></div>
+                    <div><dt>Battery detected</dt><dd>0%</dd></div>
+                    <div><dt>Soul status</dt><dd>Present</dd></div>
+                  </dl>
+                </div>
+
+                <div class="success-actions">
+                  <button class="btn btn-primary" id="download-cert" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M12 3.5v11m0 0l-4.2-4.2M12 14.5l4.2-4.2M4.5 16.5v2.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="download-cert-text">Download certificate</span>
+                  </button>
+                  <button class="btn btn-ghost" id="restart" type="button">Test another human</button>
+                </div>
+              </section>
+            </div>
+
+            <div class="card-foot">
+              <span>Fake CAPTCHA. Real vibes.</span>
+              <span class="card-foot-right">No cookies · No tracking</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-group">HUMANS ONLY <b>✦</b> NO ROBOTS ALLOWED <b>✦</b> CERTIFIED BY VIBES <b>✦</b> PLEASE DO NOT FEED THE ALGORITHM <b>✦</b> EST. 2026 <b>✦</b></span>
+        <span class="ticker-group" aria-hidden="true">HUMANS ONLY <b>✦</b> NO ROBOTS ALLOWED <b>✦</b> CERTIFIED BY VIBES <b>✦</b> PLEASE DO NOT FEED THE ALGORITHM <b>✦</b> EST. 2026 <b>✦</b></span>
+      </div>
+    </div>
+
+    <footer class="site-footer" id="fine-print">
+      <div class="footer-inner">
+        <div class="footer-copy">
+          <div class="footer-brand">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 3.5c1.4 7.4 5.6 11.6 13 13-7.4 1.4-11.6 5.6-13 13-1.4-7.4-5.6-11.6-13-13 7.4-1.4 11.6-5.6 13-13Z" fill="#FF5A2A" stroke="#171712" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            HUMANISH™
+          </div>
+          <p><strong>The fine print:</strong> This is a parody CAPTCHA, made for the bit. No real verification happens here, nothing is sent anywhere, and no data leaves your browser. Please don’t use it to secure anything. The robots are fine, by the way. Slightly offended, but fine.</p>
+        </div>
+        <p class="footer-meta">© 2026 Department of Obviously Human<br>No cookies. No tracking. One (1) joke.</p>
+      </div>
+    </footer>
+  </div>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
