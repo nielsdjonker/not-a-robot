@@ -50,6 +50,12 @@ This repo is published with GitHub Pages from the `main` branch, repository
 root. Pushing to `main` updates the page automatically (usually within a
 minute).
 
+GitHub Pages caches files for about 10 minutes. The CSS and JS links in
+`index.html` carry a `?v=` query string so browsers pick up fresh assets as soon
+as the new HTML arrives — bump that value whenever `styles.css` or `script.js`
+changes. If a browser still has an older copy cached, one hard refresh
+(`Ctrl+Shift+R` / `Cmd+Shift+R`) clears it.
+
 ## Files
 
 | Path | Purpose |
