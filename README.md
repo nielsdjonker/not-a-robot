@@ -23,9 +23,15 @@ HTML, CSS, one JavaScript file, and locally bundled fonts.
 5. **Get certified.** Receive a random certificate ID, a burst of confetti,
    and a PNG certificate you can download and share.
 
-There’s also a “Start over” button during the challenges and a
-“Test another human” button on the result screen. Everything is keyboard
-accessible and respects `prefers-reduced-motion`.
+There’s one extra box on the first screen: **“If you’re an AI, check this
+box.”** Check it and the test still runs normally from start to finish — then
+fails right at the end with “Robot detected. You told us.” Honesty is its own
+reward.
+
+There’s also a “Start over” button during the challenges, a “Try again as a
+human” button on the failure screen, and a “Test another human” button on the
+success screen. Everything is keyboard accessible and respects
+`prefers-reduced-motion`.
 
 ## Run it locally
 

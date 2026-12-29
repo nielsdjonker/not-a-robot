@@ -586,6 +586,16 @@ em {
   background: var(--lime);
 }
 
+.verify-card[data-step="fail"] .status-dot {
+  background: var(--red-border);
+}
+
+.verify-card[data-step="fail"] .status-chip {
+  border-color: var(--red-border);
+  background: #ffe1d4;
+  color: var(--red-text);
+}
+
 .icon-btn {
   display: grid;
   place-items: center;
@@ -869,6 +879,92 @@ em {
   font-size: 8px;
   line-height: 1.3;
   white-space: nowrap;
+}
+
+/* The optional honesty clause on the first screen. */
+
+.ai-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 12px 2px 0;
+  padding: 10px 12px;
+  border: 1.5px dashed #b7ad9b;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ai-check:hover {
+  border-color: var(--ink);
+  background: #fbf7ef;
+}
+
+.ai-box {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fbf8f1;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ai-box svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  transition: stroke-dashoffset 0.24s ease 0.04s;
+}
+
+.ai-check:hover .ai-box {
+  transform: scale(1.06);
+}
+
+.check-input:checked + .ai-box {
+  background: var(--orange);
+}
+
+.check-input:checked + .ai-box svg {
+  stroke-dashoffset: 0;
+}
+
+.check-input:focus-visible + .ai-box {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.ai-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ai-copy strong {
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.ai-copy small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
 
 .idle-finish {
@@ -1840,6 +1936,62 @@ em {
   flex: 1 1 auto;
   padding: 0 14px;
   font-size: 0.86rem;
+}
+
+/* 07 · Failed (honesty clause) */
+
+.fail-head {
+  margin-bottom: 12px;
+}
+
+.fail-burst {
+  background: #ffb199;
+}
+
+.fail-label {
+  color: var(--red-text);
+}
+
+.fail-title em {
+  color: var(--red-border);
+}
+
+.fail-sub {
+  margin-bottom: 15px;
+}
+
+.fail-slip {
+  background-color: #fbefe6;
+  background-image: radial-gradient(rgba(130, 40, 13, 0.13) 1px, transparent 1.15px);
+  background-size: 12px 12px;
+}
+
+.fail-slip .cert-kicker {
+  color: var(--red-text);
+}
+
+.fail-slip .cert-name em {
+  color: var(--red-border);
+}
+
+.fail-slip .cert-copy p {
+  color: #5a4037;
+}
+
+.fail-seal {
+  transform: rotate(-8deg);
+}
+
+.fail-stats div:nth-child(1) {
+  background: #ffd0bf;
+}
+
+.fail-stats div:nth-child(2) {
+  background: var(--lime);
+}
+
+.fail-stats div:nth-child(3) {
+  background: var(--orange);
 }
 
 /* ==========================================================================

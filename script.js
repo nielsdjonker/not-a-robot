@@ -17,6 +17,7 @@
   const resetTop = $('#reset-top');
   const panels = $$('.panel', card);
   const robotCheckbox = $('#robot-checkbox');
+  const aiCheckbox = $('#ai-checkbox');
 
   const scanBar = $('#scan-bar');
   const scanProgress = $('#scan-progress');
@@ -45,6 +46,7 @@
   const downloadText = $('#download-cert-text');
   const downloadDefaultLabel = downloadText.textContent;
   const restartBtn = $('#restart');
+  const failRetry = $('#fail-retry');
   const confettiCanvas = $('#confetti');
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,6 +60,7 @@
     slide: $('#slide-title'),
     type: $('#type-title'),
     success: $('#success-title'),
+    fail: $('#fail-title'),
   };
 
   const STATUS = {
@@ -67,6 +70,7 @@
     slide: 'Challenge 2 of 3',
     type: 'Challenge 3 of 3',
     success: 'Human detected',
+    fail: 'AI detected',
   };
 
   const state = {
@@ -79,6 +83,7 @@
     typeBusy: false,
     typeAttempts: 0,
     certId: '',
+    aiDeclared: false,
   };
 
   let downloadFeedbackTimer = null;
@@ -186,6 +191,9 @@
   async function beginCheck() {
     const run = ++state.run;
     robotCheckbox.disabled = true;
+    // Remember the honesty clause now; it only gets used at the very end.
+    state.aiDeclared = aiCheckbox.checked;
+    aiCheckbox.disabled = true;
 
     await wait(240);
     if (run !== state.run) return;
@@ -417,7 +425,8 @@
     const run = state.run;
     await wait(850);
     if (run !== state.run || state.step !== 'type') return;
-    goToSuccess();
+    if (state.aiDeclared) goToFail();
+    else goToSuccess();
   });
 
   /* ---------- Step 5: certified (probably) ---------- */
@@ -435,6 +444,16 @@
 
     setStep('success');
     confetti.launch();
+  }
+
+  function goToFail() {
+    // The honesty clause: everything looks normal until the very end.
+    confetti.stop();
+    if (downloadFeedbackTimer) {
+      window.clearTimeout(downloadFeedbackTimer);
+      downloadFeedbackTimer = null;
+    }
+    setStep('fail');
   }
 
   /* ---------- Reset ---------- */
@@ -455,9 +474,12 @@
     state.typeBusy = false;
     state.typeAttempts = 0;
     state.certId = makeCertId();
+    state.aiDeclared = false;
 
     robotCheckbox.checked = false;
     robotCheckbox.disabled = false;
+    aiCheckbox.checked = false;
+    aiCheckbox.disabled = false;
 
     scanLog.textContent = '';
     setScanProgress(0);
@@ -499,6 +521,7 @@
 
   resetTop.addEventListener('click', () => resetAll());
   restartBtn.addEventListener('click', () => resetAll());
+  failRetry.addEventListener('click', () => resetAll());
 
   /* ---------- Certificate download (drawn locally on a canvas) ---------- */
 
