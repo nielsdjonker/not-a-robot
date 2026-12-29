@@ -782,7 +782,7 @@
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
 
       downloadBtn.disabled = false;
-      downloadText.textContent = 'Saved. Check downloads';
+      downloadText.textContent = 'Saved to downloads';
       downloadFeedbackTimer = window.setTimeout(() => {
         downloadText.textContent = downloadDefaultLabel;
         downloadFeedbackTimer = null;
